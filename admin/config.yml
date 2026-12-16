@@ -1,0 +1,39 @@
+# Espace admin de ton site. Seul le propriétaire du dépôt GitHub peut s'y connecter.
+backend:
+  name: github
+  repo: GITHUB_PSEUDO/reliqmanson-site
+  branch: main
+
+media_folder: uploads
+public_folder: /uploads
+
+collections:
+  - name: contenu
+    label: Mon site
+    files:
+      - name: prods
+        label: Mes prods
+        file: data/prods.json
+        fields:
+          - name: prods
+            label: Prods
+            label_singular: Prod
+            widget: list
+            summary: "{{fields.titre}} · {{fields.style}}"
+            fields:
+              - {name: titre, label: Titre, widget: string}
+              - {name: style, label: Style, widget: select, options: [Trap, Hardcore, Jugg, Ambiant, Divers], default: Trap}
+              - {name: audio, label: Fichier audio (MP3), widget: file}
+              - {name: pochette, label: Pochette (image carrée), widget: image, required: false}
+              - {name: bpm, label: BPM, widget: number, value_type: int, required: false}
+              - {name: tonalite, label: Tonalité, widget: string, required: false, hint: "ex. F# min"}
+              - {name: date, label: Date de sortie, widget: datetime, format: YYYY-MM-DD, time_format: false, required: false}
+              - {name: couleur, label: Couleur du fond, widget: color, required: false, hint: "Laisse vide pour une couleur automatique"}
+      - name: reglages
+        label: Profil et contact
+        file: data/site.json
+        fields:
+          - {name: artiste, label: Nom d'artiste, widget: string}
+          - {name: email, label: E-mail de contact, widget: string}
+          - {name: bio, label: Présentation, widget: text}
+          - {name: photo, label: Photo de profil, widget: image, required: false}

@@ -1,6 +1,16 @@
 {
   "prods": [
     {
+      "titre": "SARCASM",
+      "bpm": 130,
+      "tonalite": "",
+      "style": "Jugg",
+      "prix": 24.99,
+      "audio": "uploads/sarcasm-mxpidm3t0.mp3",
+      "pochette": "uploads/sarcasm-cover-mxpidq15.jpg",
+      "date": "2026-12-16"
+    },
+    {
       "titre": "INCAPABLE",
       "bpm": 154,
       "tonalite": "",

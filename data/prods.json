@@ -1,13 +1,13 @@
 {
   "prods": [
     {
-      "titre": "SARCASM",
-      "bpm": 130,
+      "titre": "INCAPABLE",
+      "bpm": 154,
       "tonalite": "",
-      "style": "Jugg",
+      "style": "Hardcore",
       "prix": 24.99,
-      "audio": "uploads/sarcasm-mxpi3xxj0.mp3",
-      "pochette": "uploads/sarcasm-cover-mxpi41ob.jpg",
+      "audio": "uploads/incapable-mxpicb8v0.mp3",
+      "pochette": "uploads/incapable-cover-mxpicfdd.jpg",
       "date": "2026-12-16"
     }
   ]

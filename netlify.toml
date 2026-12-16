@@ -1,0 +1,4 @@
+# Les prods et photos publiées depuis l'Espace artiste sont lues en direct sur GitHub :
+# pas besoin de reconstruire le site pour elles (ça économise tes crédits Netlify).
+[build]
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)data' ':(exclude)uploads'"

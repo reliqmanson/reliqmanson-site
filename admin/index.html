@@ -221,7 +221,7 @@ async function loadData(){
   prods = (d && Array.isArray(d.prods) ? d.prods : []).map(p => ({...p, _k: Math.random().toString(36).slice(2)}));
   site = s || {artiste: 'reliqmanson', email: '', bio: '', photo: ''};
   $('#s-art').value = site.artiste || ''; $('#s-mail').value = site.email || ''; $('#s-bio').value = site.bio || '';
-  if (site.photo) setCovImg($('#pcov'), '../' + site.photo.replace(/^\//, ''));
+  if (site.photo) setCovImg($('#pcov'), rawUrl(site.photo));
   render(); update();
 }
 
@@ -301,7 +301,8 @@ async function setCover(p, file, el){
 }
 
 /* ---------- liste ---------- */
-const previewSrc = p => pendingFiles.has(p.pochette) ? URL.createObjectURL(pendingFiles.get(p.pochette)) : p.pochette ? '../' + p.pochette.replace(/^\//, '') : '';
+const rawUrl = x => `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${String(x).replace(/^\//, '')}`;
+const previewSrc = p => pendingFiles.has(p.pochette) ? URL.createObjectURL(pendingFiles.get(p.pochette)) : p.pochette ? rawUrl(p.pochette) : '';
 function render(){
   const live = prods.filter(p => !p._del).length;
   $('#count').textContent = live + (live > 1 ? ' prods' : ' prod');
@@ -346,7 +347,7 @@ $('#rows').addEventListener('click', e => {
   if (a === 'play') {
     if (playingK === p._k && !au.paused) { au.pause(); b.innerHTML = ic('play'); return; }
     document.querySelectorAll('[data-a=play]').forEach(x => x.innerHTML = ic('play'));
-    au.src = pendingFiles.has(p.audio) ? URL.createObjectURL(pendingFiles.get(p.audio)) : '../' + p.audio.replace(/^\//, '');
+    au.src = pendingFiles.has(p.audio) ? URL.createObjectURL(pendingFiles.get(p.audio)) : rawUrl(p.audio);
     au.play().catch(() => {}); playingK = p._k; b.innerHTML = ic('pause');
   }
 });
@@ -413,7 +414,7 @@ $('#pub').onclick = async () => {
     pendingFiles.clear(); siteDirty = false;
     prods = keep.map(p => ({...p, _new: false, _dirty: false, _fname: undefined}));
     render(); update();
-    setStatus('Publié ! Ta prod sera visible sur le site dans 30 secondes à 1 minute.');
+    setStatus('Publié ! C\u2019est déjà en ligne sur le site.');
     setTimeout(() => prog(null), 1500);
   } catch (e) {
     prog(null); $('#pub').disabled = false;

@@ -1128,13 +1128,20 @@ roW.observe($('#hw'));
 const hexHue = h => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return null; const n = parseInt(m[1], 16), r = (n >> 16)/255, g = (n >> 8 & 255)/255, b = (n & 255)/255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return 0; let hu = mx === r ? ((g - b)/d) % 6 : mx === g ? (b - r)/d + 2 : (r - g)/d + 4; return Math.round((hu*60 + 360) % 360); };
 const slug = x => String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'prod';
 const getJSON = async u => { try { const r = await fetch(u, {cache: 'no-cache'}); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+/* contenu lu en direct sur GitHub : une prod publiée apparaît tout de suite, sans attendre Netlify */
+const REPO = 'reliqmanson/reliqmanson-site', BR = 'main';
+let LIVE = false;
+const media = x => { x = String(x || ''); return LIVE && /^uploads\//.test(x) ? `https://raw.githubusercontent.com/${REPO}/${BR}/${x.split('/').map(encodeURIComponent).join('/')}` : x; };
+const liveJSON = async path => { try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${BR}`, {cache: 'no-store', headers: {Accept: 'application/vnd.github.raw+json'}}); return r.ok ? JSON.parse(await r.text()) : null; } catch (e) { return null; } };
 async function loadContent(){
-  const [site, data] = await Promise.all([getJSON('data/site.json'), getJSON('data/prods.json')]);
+  let [site, data] = await Promise.all([liveJSON('data/site.json'), liveJSON('data/prods.json')]);
+  if (data) LIVE = true;
+  else [site, data] = await Promise.all([getJSON('data/site.json'), getJSON('data/prods.json')]);
   if (site) {
     if (site.artiste) ARTIST = String(site.artiste);
     if (site.email) { MAIL = String(site.email); $('#mail').textContent = MAIL; $('#mail').href = 'mailto:' + MAIL; }
     if (site.bio) $('#bio').textContent = String(site.bio);
-    if (site.photo) { $('#aphoto').src = String(site.photo); $('#aphoto').alt = ARTIST; $('#aphoto').hidden = false; }
+    if (site.photo) { $('#aphoto').src = media(site.photo); $('#aphoto').alt = ARTIST; $('#aphoto').hidden = false; }
     document.title = 'Prods ' + ARTIST;
   }
   const list = data && Array.isArray(data.prods) ? data.prods.filter(p => p && p.titre && p.audio) : [];
@@ -1143,7 +1150,7 @@ async function loadContent(){
   const real = list.map((p, i) => {
     let id = slug(p.titre); while (used.has(id)) id += '-' + i; used.add(id);
     const h1 = hexHue(p.couleur) ?? hash(id) % 360;
-    return {id, title: String(p.titre), genre: String(p.style || 'Divers'), bpm: +p.bpm || 0, key: p.tonalite ? String(p.tonalite) : '', date: p.date ? String(p.date).slice(0, 10) : '', h1, h2: (h1 + 200) % 360, src: String(p.audio), img: p.pochette ? String(p.pochette) : '', price: +p.prix > 0 ? +p.prix : 0, peaks: Array.isArray(p.peaks) && p.peaks.length ? p.peaks.map(Number) : null, dur: +p.duree > 0 ? +p.duree : 0};
+    return {id, title: String(p.titre), genre: String(p.style || 'Divers'), bpm: +p.bpm || 0, key: p.tonalite ? String(p.tonalite) : '', date: p.date ? String(p.date).slice(0, 10) : '', h1, h2: (h1 + 200) % 360, src: media(p.audio), img: p.pochette ? media(p.pochette) : '', price: +p.prix > 0 ? +p.prix : 0, peaks: Array.isArray(p.peaks) && p.peaks.length ? p.peaks.map(Number) : null, dur: +p.duree > 0 ? +p.duree : 0};
   });
   TRACKS.length = 0; TRACKS.push(...real);
   S.cur = TRACKS[0].id;

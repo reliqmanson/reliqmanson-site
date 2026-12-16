@@ -1,3 +1,14 @@
 {
-  "prods": []
+  "prods": [
+    {
+      "titre": "SARCASM",
+      "bpm": 130,
+      "tonalite": "",
+      "style": "Jugg",
+      "prix": 24.99,
+      "audio": "uploads/sarcasm-mxpi3xxj0.mp3",
+      "pochette": "uploads/sarcasm-cover-mxpi41ob.jpg",
+      "date": "2026-12-16"
+    }
+  ]
 }

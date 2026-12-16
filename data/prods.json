@@ -1,6 +1,16 @@
 {
   "prods": [
     {
+      "titre": "METANPHETAMINE",
+      "bpm": 146,
+      "tonalite": "",
+      "style": "Hardcore",
+      "prix": 24.99,
+      "audio": "uploads/metanphetamine-mxpifaup0.mp3",
+      "pochette": "uploads/metanphetamine-cover-mxpifdna.jpg",
+      "date": "2026-12-16"
+    },
+    {
       "titre": "SARCASM",
       "bpm": 130,
       "tonalite": "",

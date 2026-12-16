@@ -663,7 +663,13 @@ function wav(buf){
   return new Blob([ab], {type:'audio/wav'});
 }
 const pending = {};
+/* vraies prods : lecture immédiate en streaming, forme d'onde calculée à côté si elle manque */
+function bgPeaks(t){
+  if (t.peaks || t._pk) return; t._pk = true;
+  fetch(t.src).then(r => r.arrayBuffer()).then(ab => new OfflineAudioContext(1, 1, 44100).decodeAudioData(ab)).then(buf => { t.peaks = peaks(buf); if (!t.dur) t.dur = buf.duration; drawRow(t); paintDur(t); }).catch(() => {});
+}
 function ready(t){
+  if (t.src) { t.url = t.src; if (!t.peaks) bgPeaks(t); return Promise.resolve(t); }
   if (t.url) return Promise.resolve(t);
   if (pending[t.id]) return pending[t.id];
   return pending[t.id] = (async () => {
@@ -1137,13 +1143,13 @@ async function loadContent(){
   const real = list.map((p, i) => {
     let id = slug(p.titre); while (used.has(id)) id += '-' + i; used.add(id);
     const h1 = hexHue(p.couleur) ?? hash(id) % 360;
-    return {id, title: String(p.titre), genre: String(p.style || 'Divers'), bpm: +p.bpm || 0, key: p.tonalite ? String(p.tonalite) : '', date: p.date ? String(p.date).slice(0, 10) : '', h1, h2: (h1 + 200) % 360, src: String(p.audio), img: p.pochette ? String(p.pochette) : '', price: +p.prix > 0 ? +p.prix : 0};
+    return {id, title: String(p.titre), genre: String(p.style || 'Divers'), bpm: +p.bpm || 0, key: p.tonalite ? String(p.tonalite) : '', date: p.date ? String(p.date).slice(0, 10) : '', h1, h2: (h1 + 200) % 360, src: String(p.audio), img: p.pochette ? String(p.pochette) : '', price: +p.prix > 0 ? +p.prix : 0, peaks: Array.isArray(p.peaks) && p.peaks.length ? p.peaks.map(Number) : null, dur: +p.duree > 0 ? +p.duree : 0};
   });
   TRACKS.length = 0; TRACKS.push(...real);
   S.cur = TRACKS[0].id;
   $('#note').hidden = true;
   /* durées sans télécharger les MP3 en entier */
-  for (const t of TRACKS) { const a = new Audio(); a.preload = 'metadata'; a.onloadedmetadata = () => { if (isFinite(a.duration)) { t.dur = a.duration; paintDur(t); if (t.id === S.cur) { $('#td').textContent = fmt(t.dur); $('#htime').textContent = '0:00 / ' + fmt(t.dur); } } a.src = ''; }; a.src = t.src; }
+  for (const t of TRACKS.filter(x => !x.dur)) { const a = new Audio(); a.preload = 'metadata'; a.onloadedmetadata = () => { if (isFinite(a.duration)) { t.dur = a.duration; paintDur(t); if (t.id === S.cur) { $('#td').textContent = fmt(t.dur); $('#htime').textContent = '0:00 / ' + fmt(t.dur); } } a.src = ''; }; a.src = t.src; }
 }
 
 (async () => {

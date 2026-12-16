@@ -793,7 +793,7 @@ function renderHero(){
   $('#htitle').innerHTML = [...t.title].map((c, i) => `<span class="ch" style="--d:${i}">${esc(c)}</span>`).join('');
   $('#htitle').setAttribute('aria-label', t.title);
   $('#horder').textContent = t.price ? `Acheter · ${euro(t.price)}` : 'Commander une prod';
-  $('#hmeta').innerHTML = [t.genre, t.bpm && t.bpm + ' BPM', t.key, t.date && new Date(t.date + 'T12:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'})].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
+  $('#hmeta').innerHTML = [t.genre, t.bpm && t.bpm + ' BPM', t.key].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
   $('#pcov').innerHTML = cover(t);
   $('#ptitle').textContent = t.title;
   $('#pmeta').textContent = ARTIST + ' · ' + t.genre;

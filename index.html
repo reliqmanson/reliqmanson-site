@@ -38,6 +38,12 @@ nav.top .links{display:flex;gap:18px;margin-left:auto}
 nav.top .links a{text-decoration:none;color:var(--mute);font-weight:500}
 nav.top .links a:hover{color:var(--ink)}
 @media(max-width:520px){nav.top .links a:nth-child(2){display:none}}
+.cartb{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);transition:background-color .2s,transform .2s}
+.cartb:hover{background:color-mix(in srgb,var(--a) 22%,transparent);transform:translateY(-1px)}
+.cartb svg.i{width:20px;height:20px}
+.cartb span{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--a);color:#111;font-size:12px;font-weight:700;display:grid;place-items:center}
+.cartb span:empty,.cartb span[data-n="0"]{display:none}
+.cartb.bump{animation:pop .5s var(--e,ease)}
 .adm{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;transition:background-color .2s,border-color .2s,transform .2s}
 .adm[hidden]{display:none}
 .adm svg.i{width:18px;height:18px}
@@ -49,6 +55,7 @@ nav.top .links a:hover{color:var(--ink)}
 <nav class="top"><div class="wrap">
   <a class="logo" href="#top"><i></i><span id="artist">reliqmanson</span></a>
   <div class="links"><a href="#prods">Prods</a><a href="#sur-mesure">Sur-mesure</a><a href="#contact">Contact</a></div>
+  <button class="cartb" id="cartb" aria-label="Panier"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h-2V2H1v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 20.4 4zM7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg><span id="cartn">0</span></button>
   <a class="adm" id="adm" href="admin/" title="Espace artiste" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3zm3 4a2 2 0 0 1 1 3.73V19h-2v-1.27A2 2 0 0 1 12 14z"/></svg><span>Espace artiste</span></a>
 </div></nav>
 
@@ -143,7 +150,14 @@ ol.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 @media(max-width:900px){.row{grid-template-columns:44px 52px minmax(0,1fr) 72px 48px 44px}.rw,.rk{display:none}}
 @media(max-width:560px){.row{grid-template-columns:40px 48px minmax(0,1fr) 44px;gap:10px;padding-inline:2px}.rb,.rd{display:none}.rc{width:48px;height:48px}.imp{margin-left:0}}
 </style>
+<style>
+.offer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:18px;padding:14px 18px;border-radius:16px;background:linear-gradient(100deg,color-mix(in srgb,var(--a) 28%,transparent),color-mix(in srgb,var(--a) 6%,transparent));border:1px solid color-mix(in srgb,var(--a) 45%,transparent)}
+.offer b{font-size:clamp(18px,2.2vw,22px);font-weight:700}
+.offer span{color:#e4e4e7}
+.offer button{margin-left:auto;height:40px;padding:0 16px;border-radius:99px;background:var(--ink);color:#111;font-weight:600}
+</style>
 <main class="prods" id="prods"><div class="wrap">
+  <div class="offer"><b>🎁 2 prods achetées = la 3e offerte</b><span>Ajoute 3 leases au panier, la moins chère est gratuite.</span><button type="button" id="offerb">Voir mon panier</button></div>
   <div class="tabs" id="tabs" role="tablist" aria-label="Styles de prods"></div>
   <div class="panel">
     <div class="tool">
@@ -432,6 +446,12 @@ form.f[hidden]{display:none}
 .pay{height:56px;border-radius:99px;background:var(--a);color:#111;font-weight:700;font-size:19px;transition:transform .2s var(--e,ease),box-shadow .3s}
 .pay:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px var(--a)}
 .pay:disabled{opacity:.5}
+.promo{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--a) 12%,transparent);border:1px dashed color-mix(in srgb,var(--a) 55%,transparent);font-size:15px}
+.promo b{color:var(--a)}
+.bbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay2{height:56px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font-weight:700;font-size:17px;transition:transform .2s var(--e,ease),background-color .2s}
+.pay2:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
+@media(max-width:420px){.bbtn{grid-template-columns:1fr}}
 .br .fine{margin:0;color:var(--mute);font-size:13px}
 .bdone{display:grid;gap:12px;padding:18px;border-radius:16px;background:color-mix(in srgb,var(--a) 12%,transparent);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);animation:in .4s var(--e,ease)}
 .bdone p{margin:0}
@@ -453,15 +473,66 @@ form.f[hidden]{display:none}
       <label hidden>Ne pas remplir <input name="site"></label>
       <h3>Choisis ta licence</h3>
       <div class="lo" id="b-lic"></div>
-      <div class="bf">
-        <label>Nom / Pseudo<input id="b-nom" name="nom" required autocomplete="nickname"></label>
-        <label>E-mail<input id="b-mail" name="email" type="email" required autocomplete="email"></label>
-      </div>
-      <div class="tot"><span>Total</span><b id="b-sum"></b></div>
-      <button class="pay" type="submit" id="b-pay">Passer au paiement</button>
-      <p class="fine" id="b-fine">Tu reçois ensuite un lien de paiement sécurisé par e-mail. Les fichiers partent dès que le paiement est reçu.</p>
+      <div class="promo" id="b-promo"></div>
+      <div class="tot"><span>Prix</span><b id="b-sum"></b></div>
+      <div class="bbtn"><button class="pay2" type="button" id="b-add">Ajouter au panier</button><button class="pay" type="submit" id="b-pay">Acheter</button></div>
+      <p class="fine" id="b-fine">Paiement par lien sécurisé envoyé par e-mail. Les fichiers partent dès que le paiement est reçu.</p>
     </form>
   </div>
+</div>
+
+<style>
+.cart{position:fixed;inset:0;z-index:45;background:rgba(6,7,9,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.cart.open{opacity:1;pointer-events:auto}
+.cart[hidden]{display:none}
+.cart aside{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);display:flex;flex-direction:column;background:rgba(18,20,26,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-left:1px solid rgba(255,255,255,.12);transform:translateX(100%);transition:transform .4s var(--e,ease)}
+.cart.open aside{transform:none}
+.cart header{display:flex;align-items:center;gap:10px;padding:18px 18px 12px}
+.cart header h2{margin:0 auto 0 0;font-size:26px}
+.cart header button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.06);font-size:24px;line-height:1}
+.cbody{flex:1;overflow:auto;padding:0 18px;display:grid;align-content:start;gap:10px}
+.ci{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);animation:in .35s var(--e,ease)}
+.ci .rc{width:56px;height:56px;border-radius:10px;overflow:hidden}
+.ci .rc svg,.ci .rc img{width:100%;height:100%;display:block;object-fit:cover}
+.ci b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci small{color:var(--mute);font-size:14px}
+.ci .p{font-weight:700;white-space:nowrap}
+.ci .p s{color:var(--mute);font-weight:400;margin-right:4px}
+.ci .free{color:var(--a)}
+.ci button{width:36px;height:36px;border-radius:50%;color:var(--mute);font-size:20px}
+.ci button:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.cempty{color:var(--mute);padding:30px 4px;text-align:center}
+.cfoot{padding:16px 18px 20px;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:12px}
+.prog2{display:grid;gap:6px;font-size:15px}
+.prog2 i{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.prog2 i em{display:block;height:100%;background:var(--a);transition:width .4s var(--e,ease)}
+.sum{display:grid;gap:4px}
+.sum div{display:flex;justify-content:space-between;color:#d6d6da}
+.sum .disc{color:var(--a)}
+.sum .tt{color:var(--ink);font-size:24px;font-weight:700;margin-top:4px}
+.cfoot .bf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cfoot .bf label{display:block;font-size:14px;color:#cfd0d4}
+.cfoot .bf input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;min-height:44px}
+.cfoot .bf input:focus{outline:none;border-color:var(--a)}
+.cfoot .fine{margin:0;color:var(--mute);font-size:13px}
+.toast2{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:60;padding:12px 18px;border-radius:99px;background:rgba(16,17,22,.92);border:1px solid color-mix(in srgb,var(--a) 50%,transparent);display:flex;gap:12px;align-items:center;animation:in .35s var(--e,ease)}
+.toast2 button{color:var(--a);font-weight:700}
+</style>
+<div class="cart" id="cart" hidden>
+  <aside role="dialog" aria-modal="true" aria-labelledby="c-title">
+    <header><h2 id="c-title">Panier</h2><button type="button" id="cclose" aria-label="Fermer le panier">×</button></header>
+    <div class="cbody" id="cbody"></div>
+    <form class="cfoot" id="cform">
+      <div class="prog2" id="cprog"></div>
+      <div class="sum" id="csum"></div>
+      <div class="bf">
+        <label>Nom / Pseudo<input id="k-nom" required autocomplete="nickname"></label>
+        <label>E-mail<input id="k-mail" type="email" required autocomplete="email"></label>
+      </div>
+      <button class="pay" type="submit" id="cpay">Commander</button>
+      <p class="fine" id="cfine">Tu reçois un lien de paiement sécurisé par e-mail. Les fichiers partent dès que le paiement est reçu.</p>
+    </form>
+  </aside>
 </div>
 
 <style>
@@ -1168,7 +1239,9 @@ function closeBuy(fromPop){
 function updBuy(){
   const r = $('#b-lic input:checked'), p = +r.dataset.p, from = r.value === 'Exclusif';
   $('#b-sum').textContent = (from ? 'dès ' : '') + euro(p); $('#b-total').value = euro(p);
-  $('#b-pay').textContent = from ? 'Demander l\u2019exclu' : (PAY_URL ? `Payer ${euro(p)}` : 'Passer au paiement');
+  $('#b-pay').textContent = from ? 'Demander l\u2019exclu' : 'Acheter';
+  const c = cartCalc(), step = PROMO.buy + PROMO.free, n = c.nLeases + (from ? 0 : 1), m = n % step;
+  $('#b-promo').innerHTML = from ? 'L\u2019offre 2 = 3e offerte concerne les leases.' : (m === 0 ? '🎁 Avec cette prod, <b>la moins chère de ton panier est offerte</b> !' : `🎁 <b>2 prods achetées = la 3e offerte.</b> Encore ${step - m} après celle-ci.`);
 }
 $('#b-lic').addEventListener('change', updBuy);
 $('#bclose').onclick = () => closeBuy();
@@ -1178,22 +1251,78 @@ window.addEventListener('popstate', () => { if (location.hash !== '#achat') clos
 $('#b-play').onclick = () => { if (S.cur === buyT.id && au.src) toggle(); else play(buyT.id); setTimeout(() => $('#b-play').innerHTML = ic(S.cur === buyT.id && !au.paused ? 'pause' : 'play'), 150); };
 au.addEventListener('play', () => { if (buyT) $('#b-play').innerHTML = ic(S.cur === buyT.id ? 'pause' : 'play'); });
 au.addEventListener('pause', () => { if (buyT) $('#b-play').innerHTML = ic('play'); });
-$('#bform').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.currentTarget, r = $('#b-lic input:checked'), price = +r.dataset.p, exclu = r.value === 'Exclusif';
-  const btn = $('#b-pay'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Envoi…';
-  let ok = false;
-  ok = await sendMail(`Nouvelle commande : ${buyT.title} · ${r.value} · ${euro(price)}`, {'Prod': buyT.title, 'Style': buyT.genre, 'Licence': r.value, 'Prix': (exclu ? 'dès ' : '') + euro(price), 'Nom / Pseudo': $('#b-nom').value.trim(), 'E-mail': $('#b-mail').value.trim()}, $('#b-mail').value.trim());
-  btn.disabled = false; btn.textContent = label;
-  if (ok && PAY_URL && !exclu) { location.href = PAY_URL.replace('{montant}', price.toFixed(2)); return; }
-  const box = document.createElement('div'); box.className = 'bdone'; box.setAttribute('role', 'status');
-  const txt = `Achat : ${buyT.title} · ${r.value} · ${euro(price)}\nNom : ${$('#b-nom').value}\nE-mail : ${$('#b-mail').value}`;
-  box.innerHTML = ok
-    ? `<p><b>Commande reçue !</b></p><p>${exclu ? 'Je te recontacte sous 48h pour l\u2019exclu.' : 'Tu reçois le lien de paiement sécurisé par e-mail sous 48h, souvent moins.'}</p>`
-    : `<p>L'envoi automatique ne marche pas ici. Envoie ta commande à <b>${esc(MAIL)}</b> :</p><div class="cta"><a href="mailto:${MAIL}?subject=${encodeURIComponent('Achat ' + buyT.title)}&body=${encodeURIComponent(txt)}">Ouvrir ma messagerie</a><button type="button">Copier ma commande</button></div>`;
-  box.querySelector('button')?.addEventListener('click', ev => copyTo(ev.currentTarget, txt, 'Copier ma commande'));
-  btn.hidden = true; $('#b-fine').hidden = true; f.append(box);
+/* ---------- panier + offre « 2 achetées = la 3e offerte » ---------- */
+const PROMO = {buy: 2, free: 1};
+let CART = store.get('cart', []);
+const isLease = it => it.lic !== 'Exclusif';
+function cartCalc(){
+  const leases = CART.filter(isLease).slice().sort((a, b) => a.price - b.price);
+  const nFree = Math.floor(leases.length/(PROMO.buy + PROMO.free))*PROMO.free;
+  const freeKeys = new Set(leases.slice(0, nFree).map(it => it.k));
+  const sub = CART.reduce((a, it) => a + it.price, 0), disc = leases.slice(0, nFree).reduce((a, it) => a + it.price, 0);
+  const left = (PROMO.buy + PROMO.free) - (leases.length % (PROMO.buy + PROMO.free));
+  return {freeKeys, sub, disc, total: sub - disc, nLeases: leases.length, left, hasExclu: CART.some(it => !isLease(it))};
+}
+const saveCart = () => { store.set('cart', CART); $('#cartn').textContent = CART.length; $('#cartn').dataset.n = CART.length; };
+function promoText(c){
+  const step = PROMO.buy + PROMO.free, r = c.nLeases % step;
+  if (c.nLeases && r === 0) return `🎁 <b>${c.disc ? euro(c.disc) : ''} offert${c.freeKeys.size > 1 ? 's' : ''}</b> : ${c.freeKeys.size} prod${c.freeKeys.size > 1 ? 's' : ''} gratuite${c.freeKeys.size > 1 ? 's' : ''} dans ton panier.`;
+  return `Encore <b>${step - r} lease${step - r > 1 ? 's' : ''}</b> et la moins chère est <b>offerte</b>.`;
+}
+function renderCart(){
+  const c = cartCalc();
+  $('#cbody').innerHTML = CART.length ? CART.map(it => {
+    const t = TRACKS.find(x => x.id === it.id) || {id: it.id, title: it.title, h1: 12, h2: 220}, free = c.freeKeys.has(it.k);
+    return `<div class="ci" data-k="${esc(it.k)}"><span class="rc">${cover(t)}</span><div><b>${esc(it.title)}</b><small>${esc(it.lic)}</small></div><span class="p">${free ? `<s>${euro(it.price)}</s><span class="free">Offerte</span>` : (isLease(it) ? '' : 'dès ') + euro(it.price)}</span><button type="button" aria-label="Retirer ${esc(it.title)}">×</button></div>`;
+  }).join('') : '<p class="cempty">Ton panier est vide.<br>Clique sur « Acheter » sur une prod pour l\u2019ajouter.</p>';
+  const step = PROMO.buy + PROMO.free, r = c.nLeases % step;
+  $('#cprog').innerHTML = `<span>${promoText(c)}</span><i><em style="width:${(r === 0 && c.nLeases ? 100 : r/step*100)}%"></em></i>`;
+  $('#csum').innerHTML = `<div><span>Sous-total</span><span>${euro(c.sub)}</span></div>${c.disc ? `<div class="disc"><span>Offre 2 = 3e offerte</span><span>− ${euro(c.disc)}</span></div>` : ''}<div class="tt"><span>Total</span><span>${c.hasExclu ? 'dès ' : ''}${euro(c.total)}</span></div>`;
+  $('#cform').hidden = !CART.length;
+  saveCart();
+}
+function addToCart(t, lic, price){
+  CART.push({k: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), id: t.id, title: t.title, lic, price});
+  renderCart(); replay($('#cartb'), 'bump');
+}
+function openCart(){
+  renderCart(); const c = $('#cart'); c.hidden = false; requestAnimationFrame(() => c.classList.add('open'));
+  document.body.style.overflow = 'hidden'; setTimeout(() => $('#cclose').focus(), 60);
+}
+function closeCart(){ const c = $('#cart'); if (c.hidden) return; c.classList.remove('open'); document.body.style.overflow = ''; setTimeout(() => { c.hidden = true; }, 350); }
+$('#cartb').onclick = openCart; $('#offerb').onclick = openCart;
+$('#cclose').onclick = closeCart;
+$('#cart').addEventListener('click', e => { if (e.target.id === 'cart') closeCart(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+$('#cbody').addEventListener('click', e => { const b = e.target.closest('.ci button'); if (!b) return; CART = CART.filter(it => it.k !== b.closest('.ci').dataset.k); renderCart(); });
+/* page d'achat : ajouter au panier, ou acheter tout de suite */
+const curLic = () => { const r = $('#b-lic input:checked'); return {lic: r.value, price: +r.dataset.p}; };
+$('#b-add').onclick = () => {
+  const {lic, price} = curLic(); addToCart(buyT, lic, price); closeBuy();
+  document.querySelector('.toast2')?.remove();
+  const t = document.createElement('div'); t.className = 'toast2'; t.setAttribute('role', 'status');
+  t.innerHTML = `<span>« ${esc(buyT.title)} » ajoutée au panier</span><button type="button">Voir le panier</button>`;
+  t.querySelector('button').onclick = () => { t.remove(); openCart(); };
+  document.body.appendChild(t); setTimeout(() => t.remove(), 4000);
+};
+$('#bform').addEventListener('submit', e => { e.preventDefault(); const {lic, price} = curLic(); addToCart(buyT, lic, price); closeBuy(); setTimeout(openCart, 320); });
+/* commande du panier : mail à reliqmanson@gmail.com */
+$('#cform').addEventListener('submit', async e => {
+  e.preventDefault(); if (!CART.length) return;
+  const c = cartCalc(), nom = $('#k-nom').value.trim(), mail = $('#k-mail').value.trim();
+  const lines = CART.map((it, i) => `${i + 1}. ${it.title} · ${it.lic} · ${c.freeKeys.has(it.k) ? 'OFFERTE (' + euro(it.price) + ')' : (isLease(it) ? '' : 'dès ') + euro(it.price)}`).join('\n');
+  const btn = $('#cpay'); btn.disabled = true; btn.textContent = 'Envoi…';
+  const ok = await sendMail(`Nouvelle commande · ${CART.length} prod${CART.length > 1 ? 's' : ''} · ${c.hasExclu ? 'dès ' : ''}${euro(c.total)}`, {'Prods': lines, 'Sous-total': euro(c.sub), 'Offre 2 = 3e offerte': c.disc ? '− ' + euro(c.disc) : 'non', 'Total': (c.hasExclu ? 'dès ' : '') + euro(c.total), 'Nom / Pseudo': nom, 'E-mail': mail}, mail);
+  btn.disabled = false; btn.textContent = 'Commander';
+  if (ok && PAY_URL && !c.hasExclu) { CART = []; saveCart(); location.href = PAY_URL.replace('{montant}', c.total.toFixed(2)); return; }
+  const txt = `Commande\n${lines}\nTotal : ${euro(c.total)}\nNom : ${nom}\nE-mail : ${mail}`;
+  if (ok) { CART = []; renderCart(); $('#cbody').innerHTML = `<div class="bdone"><p><b>Commande reçue !</b></p><p>Tu reçois le lien de paiement sécurisé par e-mail sous 48h, souvent moins. Merci 🙏</p></div>`; }
+  else {
+    $('#cbody').insertAdjacentHTML('beforeend', `<div class="bdone"><p>L'envoi automatique n'a pas marché. Envoie ta commande à <b>${esc(MAIL)}</b> :</p><div class="cta"><a href="mailto:${MAIL}?subject=${encodeURIComponent('Commande')}&body=${encodeURIComponent(txt)}">Ouvrir ma messagerie</a><button type="button">Copier ma commande</button></div></div>`);
+    $('#cbody .bdone:last-child button').onclick = ev => copyTo(ev.currentTarget, txt, 'Copier ma commande');
+  }
 });
+saveCart();
 
 $('#horder').onclick = e => {
   e.preventDefault();

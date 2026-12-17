@@ -388,6 +388,83 @@ form.f[hidden]{display:none}
 <audio id="au" preload="auto"></audio>
 
 <style>
+.buy{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(6,7,9,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .3s}
+.buy.open{opacity:1;pointer-events:auto}
+.buy[hidden]{display:none}
+.bdone .cta{display:flex;flex-wrap:wrap;gap:10px}
+.bdone .cta a,.bdone .cta button{height:42px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.18);display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
+.card small .pz{cursor:pointer}
+.card small .pz:hover{text-decoration:underline}
+.buy .sheet{position:relative;width:min(980px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:24px;background:rgba(18,20,26,.82);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px -30px #000;transform:translateY(24px) scale(.97);transition:transform .45s var(--e,ease)}
+.buy.open .sheet{transform:none}
+.buy .bx{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;font-size:24px;line-height:1;color:#fff}
+.buy .bx:hover{background:rgba(255,255,255,.12)}
+.bl{position:relative;padding:22px;display:flex;flex-direction:column;gap:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 22%,transparent),transparent 60%)}
+.bl .art2{aspect-ratio:1;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -24px #000}
+.bl .art2 svg,.bl .art2 img{width:100%;height:100%;display:block;object-fit:cover}
+.bl h2{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.02}
+.bl .m{display:flex;flex-wrap:wrap;gap:8px}
+.bl .m span{padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.08);font-size:14px}
+.bl .pv{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:15px}
+.bl .pv button{width:52px;height:52px;border-radius:50%;background:var(--a);color:#111;display:grid;place-items:center;flex:none}
+.br{padding:26px clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+.br h3{margin:0;font-size:22px;font-weight:600}
+.lo{display:grid;gap:10px}
+.lo label{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25);cursor:pointer;transition:border-color .2s,background-color .2s,transform .2s var(--e,ease)}
+.lo label:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+.lo input{position:absolute;opacity:0;pointer-events:none}
+.lo .dot{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center}
+.lo .dot::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--a);transform:scale(0);transition:transform .2s var(--e,ease)}
+.lo b{font-size:18px;font-weight:600}
+.lo .pr{font-size:20px;font-weight:700}
+.lo small{grid-column:2/-1;color:var(--mute);font-size:14px}
+.lo label:has(input:checked){border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,rgba(0,0,0,.25))}
+.lo label:has(input:checked) .dot{border-color:var(--a)}
+.lo label:has(input:checked) .dot::after{transform:scale(1)}
+.lo label:has(input:focus-visible){outline:2px solid var(--a);outline-offset:2px}
+.bf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bf label{display:block;font-size:14px;color:#cfd0d4}
+.bf input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 14px;min-height:46px}
+.bf input:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 22%,transparent)}
+.tot{display:flex;align-items:baseline;justify-content:space-between;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.tot span{color:var(--mute)}
+.tot b{font-size:clamp(30px,3.6vw,40px);color:var(--a)}
+.pay{height:56px;border-radius:99px;background:var(--a);color:#111;font-weight:700;font-size:19px;transition:transform .2s var(--e,ease),box-shadow .3s}
+.pay:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px var(--a)}
+.pay:disabled{opacity:.5}
+.br .fine{margin:0;color:var(--mute);font-size:13px}
+.bdone{display:grid;gap:12px;padding:18px;border-radius:16px;background:color-mix(in srgb,var(--a) 12%,transparent);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);animation:in .4s var(--e,ease)}
+.bdone p{margin:0}
+@media(max-width:760px){.buy{padding:0;place-items:end stretch}.buy .sheet{grid-template-columns:minmax(0,1fr);max-height:94vh;border-radius:24px 24px 0 0}.bl{flex-direction:row;flex-wrap:wrap;align-items:center}.bl .art2{width:96px;flex:none}.bl h2{font-size:28px}.bl .m,.bl .pv{flex-basis:100%}.bf{grid-template-columns:1fr}}
+</style>
+<div class="buy" id="buy" role="dialog" aria-modal="true" aria-labelledby="b-title" hidden>
+  <div class="sheet">
+    <button class="bx" id="bclose" aria-label="Fermer">×</button>
+    <div class="bl">
+      <div class="art2" id="b-art"></div>
+      <h2 id="b-title"></h2>
+      <div class="m" id="b-meta"></div>
+      <div class="pv"><button type="button" id="b-play" aria-label="Écouter"></button><span>Écouter avant d'acheter</span></div>
+    </div>
+    <form class="br" id="bform" name="achat" method="POST" data-netlify="true" netlify-honeypot="site">
+      <input type="hidden" name="form-name" value="achat">
+      <input type="hidden" name="prod" id="b-prod">
+      <input type="hidden" name="total" id="b-total">
+      <label hidden>Ne pas remplir <input name="site"></label>
+      <h3>Choisis ta licence</h3>
+      <div class="lo" id="b-lic"></div>
+      <div class="bf">
+        <label>Nom / Pseudo<input id="b-nom" name="nom" required autocomplete="nickname"></label>
+        <label>E-mail<input id="b-mail" name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="tot"><span>Total</span><b id="b-sum"></b></div>
+      <button class="pay" type="submit" id="b-pay">Passer au paiement</button>
+      <p class="fine" id="b-fine">Tu reçois ensuite un lien de paiement sécurisé par e-mail. Les fichiers partent dès que le paiement est reçu.</p>
+    </form>
+  </div>
+</div>
+
+<style>
 /* ---------- animations (survol, clic, transitions) ---------- */
 :root{--e:cubic-bezier(.2,.8,.2,1)}
 html{scroll-behavior:smooth}
@@ -879,6 +956,7 @@ async function importFiles(files){
 /* ---------- événements ---------- */
 $('#list').addEventListener('click', e => {
   const row = e.target.closest('.row, .card'); if (!row) return; const id = row.dataset.id;
+  if (e.target.closest('.pz')) { const t = TRACKS.find(x => x.id === id); if (t) openBuy(t); return; }
   if (row.classList.contains('card') && !e.target.closest('.cv, .lk')) return;
   if (e.target.closest('.lk')) return like(id);
   if (e.target.closest('.rw')) { const r = e.target.getBoundingClientRect(); return play(id, (e.clientX - r.left)/r.width); }
@@ -1044,8 +1122,70 @@ document.querySelectorAll('.lic button').forEach(b => b.onclick = () => {
   if (!d.value.trim()) d.value = `Licence ${b.dataset.lic}` + (t && t.genre !== 'Import' ? ` pour « ${t.title} »` : '') + '.\n';
   goOrder();
 });
+/* ---------- page d'achat ----------
+   PAY_URL : ton lien de paiement (PayPal.me, Stripe, Lydia…). {montant} est remplacé par le prix.
+   ex. 'https://paypal.me/tonpseudo/{montant}EUR'. Laisse vide : la commande t'arrive et tu envoies le lien à la main. */
+const PAY_URL = '';
+const LICENSES = t => [
+  {id: 'mp3', name: 'MP3 Lease', price: t.price || 24.99, what: 'MP3 320 kbps · streaming et clips · crédit producteur'},
+  {id: 'wav', name: 'WAV Lease', price: 49.99, what: 'MP3 + WAV · streaming et clips · crédit producteur'},
+  {id: 'exclu', name: 'Exclusif', price: 199, from: true, what: 'Tous les fichiers + stems · droits complets · prod retirée du catalogue'}
+];
+let buyT = null, lastFocus = null;
+function openBuy(t){
+  buyT = t; lastFocus = document.activeElement;
+  $('#b-art').innerHTML = cover(t);
+  $('#b-title').textContent = t.title;
+  $('#b-meta').innerHTML = [t.genre, t.bpm && t.bpm + ' BPM', t.key].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
+  $('#b-lic').innerHTML = LICENSES(t).map((l, i) => `<label><input type="radio" name="licence" value="${esc(l.name)}" data-p="${l.price}"${i ? '' : ' checked'}><span class="dot"></span><b>${esc(l.name)}</b><span class="pr">${l.from ? 'dès ' : ''}${euro(l.price)}</span><small>${esc(l.what)}</small></label>`).join('');
+  $('#b-prod').value = t.title; $('#bform .bdone')?.remove(); $('#b-pay').hidden = false; $('#b-fine').hidden = false;
+  $('#b-play').innerHTML = ic(S.cur === t.id && !au.paused ? 'pause' : 'play');
+  updBuy();
+  const b = $('#buy'); b.hidden = false; requestAnimationFrame(() => b.classList.add('open'));
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => $('#b-lic input:checked').focus(), 50);
+  if (location.hash !== '#achat') history.pushState(null, '', '#achat');
+}
+function closeBuy(fromPop){
+  const b = $('#buy'); if (b.hidden) return;
+  b.classList.remove('open'); document.body.style.overflow = '';
+  setTimeout(() => { b.hidden = true; }, 300);
+  if (!fromPop && location.hash === '#achat') history.back();
+  lastFocus?.focus?.();
+}
+function updBuy(){
+  const r = $('#b-lic input:checked'), p = +r.dataset.p, from = r.value === 'Exclusif';
+  $('#b-sum').textContent = (from ? 'dès ' : '') + euro(p); $('#b-total').value = euro(p);
+  $('#b-pay').textContent = from ? 'Demander l\u2019exclu' : (PAY_URL ? `Payer ${euro(p)}` : 'Passer au paiement');
+}
+$('#b-lic').addEventListener('change', updBuy);
+$('#bclose').onclick = () => closeBuy();
+$('#buy').addEventListener('click', e => { if (e.target.id === 'buy') closeBuy(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBuy(); }, true);
+window.addEventListener('popstate', () => { if (location.hash !== '#achat') closeBuy(true); });
+$('#b-play').onclick = () => { if (S.cur === buyT.id && au.src) toggle(); else play(buyT.id); setTimeout(() => $('#b-play').innerHTML = ic(S.cur === buyT.id && !au.paused ? 'pause' : 'play'), 150); };
+au.addEventListener('play', () => { if (buyT) $('#b-play').innerHTML = ic(S.cur === buyT.id ? 'pause' : 'play'); });
+au.addEventListener('pause', () => { if (buyT) $('#b-play').innerHTML = ic('play'); });
+$('#bform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.currentTarget, r = $('#b-lic input:checked'), price = +r.dataset.p, exclu = r.value === 'Exclusif';
+  const btn = $('#b-pay'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Envoi…';
+  let ok = false;
+  try { const res = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(f)).toString()}); ok = res.ok && !!location.hostname && !/claude|localhost/i.test(location.hostname); } catch (err) {}
+  btn.disabled = false; btn.textContent = label;
+  if (ok && PAY_URL && !exclu) { location.href = PAY_URL.replace('{montant}', price.toFixed(2)); return; }
+  const box = document.createElement('div'); box.className = 'bdone'; box.setAttribute('role', 'status');
+  const txt = `Achat : ${buyT.title} · ${r.value} · ${euro(price)}\nNom : ${$('#b-nom').value}\nE-mail : ${$('#b-mail').value}`;
+  box.innerHTML = ok
+    ? `<p><b>Commande reçue !</b></p><p>${exclu ? 'Je te recontacte sous 48h pour l\u2019exclu.' : 'Tu reçois le lien de paiement sécurisé par e-mail sous 48h, souvent moins.'}</p>`
+    : `<p>L'envoi automatique ne marche pas ici. Envoie ta commande à <b>${esc(MAIL)}</b> :</p><div class="cta"><a href="mailto:${MAIL}?subject=${encodeURIComponent('Achat ' + buyT.title)}&body=${encodeURIComponent(txt)}">Ouvrir ma messagerie</a><button type="button">Copier ma commande</button></div>`;
+  box.querySelector('button')?.addEventListener('click', ev => copyTo(ev.currentTarget, txt, 'Copier ma commande'));
+  btn.hidden = true; $('#b-fine').hidden = true; f.append(box);
+});
+
 $('#horder').onclick = e => {
   e.preventDefault();
+  if (curT().price) return openBuy(curT());
   const t = curT(), st = [...$('#p-style').options].find(o => o.value.startsWith(t.genre));
   if (st) $('#p-style').value = st.value;
   if (!$('#p-bpm').value && t.bpm) $('#p-bpm').value = `${t.bpm}${t.key ? ', ' + t.key : ''}`;

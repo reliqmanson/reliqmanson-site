@@ -1126,6 +1126,18 @@ document.querySelectorAll('.lic button').forEach(b => b.onclick = () => {
    PAY_URL : ton lien de paiement (PayPal.me, Stripe, Lydia…). {montant} est remplacé par le prix.
    ex. 'https://paypal.me/tonpseudo/{montant}EUR'. Laisse vide : la commande t'arrive et tu envoies le lien à la main. */
 const PAY_URL = '';
+/* envoi des formulaires par e-mail via FormSubmit (gratuit, sans compte).
+   La toute première fois, FormSubmit envoie un mail « Activate » à cette adresse : clique dessus une fois. */
+const FORM_TO = 'reliqmanson@gmail.com';
+async function sendMail(subject, fields, replyTo){
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + FORM_TO, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      body: JSON.stringify({_subject: subject, _template: 'table', _captcha: 'false', ...(replyTo ? {_replyto: replyTo} : {}), ...fields})});
+    const j = await r.json().catch(() => ({}));
+    return r.ok && String(j.success) === 'true';
+  } catch (e) { return false; }
+}
+const formFields = form => { const o = {}; form.querySelectorAll('label:not(.hp)').forEach(l => { const f = l.querySelector('input,select,textarea'), n = l.querySelector('b'); if (f && n && f.value.trim()) o[n.textContent.trim()] = f.value.trim(); }); return o; };
 const LICENSES = t => [
   {id: 'mp3', name: 'MP3 Lease', price: t.price || 24.99, what: 'MP3 320 kbps · streaming et clips · crédit producteur'},
   {id: 'wav', name: 'WAV Lease', price: 49.99, what: 'MP3 + WAV · streaming et clips · crédit producteur'},
@@ -1171,7 +1183,7 @@ $('#bform').addEventListener('submit', async e => {
   const f = e.currentTarget, r = $('#b-lic input:checked'), price = +r.dataset.p, exclu = r.value === 'Exclusif';
   const btn = $('#b-pay'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Envoi…';
   let ok = false;
-  try { const res = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(f)).toString()}); ok = res.ok && !!location.hostname && !/claude|localhost/i.test(location.hostname); } catch (err) {}
+  ok = await sendMail(`Nouvelle commande : ${buyT.title} · ${r.value} · ${euro(price)}`, {'Prod': buyT.title, 'Style': buyT.genre, 'Licence': r.value, 'Prix': (exclu ? 'dès ' : '') + euro(price), 'Nom / Pseudo': $('#b-nom').value.trim(), 'E-mail': $('#b-mail').value.trim()}, $('#b-mail').value.trim());
   btn.disabled = false; btn.textContent = label;
   if (ok && PAY_URL && !exclu) { location.href = PAY_URL.replace('{montant}', price.toFixed(2)); return; }
   const box = document.createElement('div'); box.className = 'bdone'; box.setAttribute('role', 'status');
@@ -1205,8 +1217,8 @@ document.querySelectorAll('form.f').forEach(form => form.addEventListener('submi
   btn.disabled = true; btn.textContent = 'Envoi…';
   let ok = false;
   try {
-    const r = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(form)).toString()});
-    ok = r.ok && !!location.hostname && !/claude|localhost/i.test(location.hostname);
+    const fields = formFields(form), mail = form.querySelector('[type=email]')?.value.trim();
+    ok = await sendMail((form.id === 'fprod' ? 'Demande de prod sur-mesure' : 'Proposition de collaboration') + (fields['Nom / Pseudo'] ? ' · ' + fields['Nom / Pseudo'] : ''), fields, mail);
   } catch (err) { ok = false; }
   btn.disabled = false; btn.textContent = label;
   const box = document.createElement('div'); box.className = 'done'; box.setAttribute('role', 'status');
